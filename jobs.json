@@ -1,0 +1,7 @@
+{
+  "minutes": 30,
+  "jobs": [
+    {"out": "medium", "seed": 1, "args": "--size 6x5-8x7 --min-pushes 6 --max-pushes 14 --min-dead 0.2"},
+    {"out": "hard", "seed": 2, "args": "--size 7x6-10x8 --min-pushes 12 --max-pushes 40 --min-dead 0.4"}
+  ]
+}

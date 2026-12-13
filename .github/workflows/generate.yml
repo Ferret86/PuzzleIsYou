@@ -1,0 +1,72 @@
+name: Generate puzzles
+
+# Runs only on request: when jobs.json is pushed, or by hand via "Run workflow".
+on:
+  push:
+    branches: [main]
+    paths: [jobs.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      minutes: ${{ steps.m.outputs.minutes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          echo "matrix=$(jq -c .jobs jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "minutes=$(jq -r '.minutes // 20' jobs.json)" >> "$GITHUB_OUTPUT"
+
+  generate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Generate
+        run: |
+          SEED=$(( ${{ matrix.job.seed }} + ${{ github.run_number }} * 100 ))
+          OUT="${{ matrix.job.out }}_r${{ github.run_number }}"
+          python generate.py --minutes ${{ needs.plan.outputs.minutes }} --seed $SEED --out $OUT ${{ matrix.job.args }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.job.out }}
+          path: results/*_r${{ github.run_number }}.json
+          retention-days: 7
+
+  collect:
+    needs: generate
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+      - name: Commit results
+        run: |
+          mkdir -p results
+          find incoming -name '*.json' -exec cp {} results/ \;
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Results of run ${{ github.run_number }}" || echo "nothing new"
+          git pull --rebase
+          git push
