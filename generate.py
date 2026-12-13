@@ -239,17 +239,24 @@ def worker(args):
     deadline = time.time() + opts.minutes * 60
     best = {}
     tried = 0
+    errors = 0
     while time.time() < deadline:
         tried += 1
-        built = build(rng, opts.size)
-        if built is None:
+        try:
+            built = build(rng, opts.size)
+            if built is None:
+                continue
+            board, recipe = built
+            data = board.to_level()
+            quick = judge(data, opts, opts.cap // 4)
+            if quick is None:
+                continue
+            data, result = slim(board, data, quick, opts, opts.cap, deadline)
+        except Exception as e:   # one odd board must never cost the whole run
+            errors += 1
+            if errors <= 3:
+                print(f"worker {index}: skipped a board ({type(e).__name__}: {e})", flush=True)
             continue
-        board, recipe = built
-        data = board.to_level()
-        quick = judge(data, opts, opts.cap // 4)
-        if quick is None:
-            continue
-        data, result = slim(board, data, quick, opts, opts.cap, deadline)
         key = hashlib.sha1(json.dumps(data["map"]).encode()).hexdigest()[:12]
         data.update({"key": key, "recipe": recipe, **result})
         best[key] = data

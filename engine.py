@@ -115,19 +115,33 @@ def step(level, objs, d):
         if can_move(o, 0):
             do_move(o, 0)
 
-    rules = rules_of(objs)
+    _transform(objs)
+    return tuple(tuple(o) for o in objs)
+
+
+def _transform(objs):
+    """Applies NOUN IS NOUN rules in place (once, like the game); True if anything changed."""
     protected, changes = set(), {}
-    for subj, pred in rules:
+    for subj, pred in rules_of(objs):
         if pred not in NOUNS:
             continue
         if subj == pred:
             protected.add(NOUNS[subj])
         elif NOUNS[subj] not in changes:
             changes[NOUNS[subj]] = NOUNS[pred]
+    changed = False
     for o in objs:
         if o[0] != "text" and o[0] not in protected and o[0] in changes:
             o[0] = changes[o[0]]
-    return tuple(tuple(o) for o in objs)
+            changed = True
+    return changed
+
+
+def pending(objs):
+    """True if the next step would transform something even without moving: a
+    NOUN IS NOUN sentence that was already complete at the start, or a chain like
+    A IS B + B IS C. Then walking is not free, so the search counts every move."""
+    return _transform([list(o) for o in objs])
 
 
 def outcome(objs):
@@ -186,7 +200,7 @@ def _you_index(objs, props):
 def _normal(level, objs):
     props = props_of(rules_of(objs))
     w = _you_index(objs, props)
-    if w is None:
+    if w is None or pending(objs):
         return objs
     paths, _ = _region(level, objs, props, w)
     cx, cy = min(paths, key=lambda c: (c[1], c[0]))
@@ -204,7 +218,7 @@ def successors(level, objs):
     props = props_of(rules_of(objs))
     w = _you_index(objs, props)
     out = []
-    if w is None:
+    if w is None or pending(objs):
         for m, d in DIRS.items():
             n = step(level, objs, d)
             if n != objs:

@@ -62,7 +62,7 @@ jobs:
           path: incoming
       - name: Commit results
         run: |
-          mkdir -p results
+          mkdir -p results incoming
           find incoming -name '*.json' -exec cp {} results/ \;
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

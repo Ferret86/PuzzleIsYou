@@ -36,7 +36,7 @@ Alle Optionen stehen oben in `generate.py`.
 
 ## Auf GitHub laufen lassen
 
-`jobs.json` ändern und hochladen. Jeder Eintrag läuft auf einem eigenen Rechner, `minutes` gilt für alle. Danach werden die Ergebnisse automatisch nach `results/` committet. Von Hand geht es über Actions → „Generate puzzles“ → „Run workflow“.
+`jobs.json` ändern und hochladen. Um mit denselben Aufträgen nur neu zu rechnen, reicht es, `run` um eins zu erhöhen. Jeder Eintrag läuft auf einem eigenen Rechner, `minutes` gilt für alle. Danach werden die Ergebnisse automatisch nach `results/` committet. Von Hand geht es über Actions → „Generate puzzles“ → „Run workflow“.
 
 ## Ergebnisformat
 
