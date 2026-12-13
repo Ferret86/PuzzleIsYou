@@ -1,0 +1,191 @@
+{
+ "tried": 4307,
+ "options": {
+  "minutes": "30.0",
+  "workers": "4",
+  "seed": "202",
+  "out": "hard_r2",
+  "size": "((7, 6), (10, 8))",
+  "min_pushes": "12",
+  "max_pushes": "40",
+  "min_dead": "0.4",
+  "keep": "30",
+  "cap": "20000"
+ },
+ "levels": [
+  {
+   "width": 9,
+   "height": 6,
+   "map": [
+    ". . . . . . . . .",
+    ". . BU # RO . . # #",
+    ". . . # . . IS . .",
+    ". . # . # # . . .",
+    "BU IS WI . . . . . H",
+    "WA IS ST . . R HE IS YO"
+   ],
+   "legend": {
+    "BU": "noun.bug",
+    "#": "obj.wall",
+    "RO": "noun.rock",
+    "IS": "op.is",
+    "WI": "prop.win",
+    "H": "obj.hero",
+    "WA": "noun.wall",
+    "ST": "prop.stop",
+    "R": "obj.rock",
+    "HE": "noun.hero",
+    "YO": "prop.you"
+   },
+   "key": "7e4327d69a61",
+   "recipe": "transform_win",
+   "score": 28.02,
+   "pushes": 17,
+   "moves": 52,
+   "dead": 0.876,
+   "rules": 2,
+   "rule_changes": 1,
+   "states": 1440,
+   "solution": "LLUULUULLLLDDRULURRRRRLDDRULDLURULLLDLLURRRRDRRDDDLD"
+  },
+  {
+   "width": 10,
+   "height": 7,
+   "map": [
+    ". . . . . . . R H .",
+    ". IS . . . . . . RO .",
+    ". . . . . . . . . .",
+    ". . . . . . # . . .",
+    ". . . . . . WI # . .",
+    ". . . . . . . WA IS ST",
+    ". . . . . . . HE IS YO"
+   ],
+   "legend": {
+    "R": "obj.rock",
+    "H": "obj.hero",
+    "IS": "op.is",
+    "RO": "noun.rock",
+    "#": "obj.wall",
+    "WI": "prop.win",
+    "WA": "noun.wall",
+    "ST": "prop.stop",
+    "HE": "noun.hero",
+    "YO": "prop.you"
+   },
+   "key": "e69e184f4df2",
+   "recipe": "make_win",
+   "score": 27.22,
+   "pushes": 13,
+   "moves": 45,
+   "dead": 0.855,
+   "rules": 5,
+   "rule_changes": 1,
+   "states": 6831,
+   "solution": "LLLLLLLDLDRRRURRRRURRDLLLLULDDLDDRLUURDRURRUU"
+  },
+  {
+   "width": 8,
+   "height": 6,
+   "map": [
+    "HE IS YO . . . . .",
+    ". T IS . # . . .",
+    ". . . . # . WI .",
+    ". . TR . # . H .",
+    ". . . . # . . .",
+    "WA IS ST . . . . ."
+   ],
+   "legend": {
+    "HE": "noun.hero",
+    "IS": "op.is",
+    "YO": "prop.you",
+    "T": "obj.tree",
+    "#": "obj.wall",
+    "WI": "prop.win",
+    "TR": "noun.tree",
+    "H": "obj.hero",
+    "WA": "noun.wall",
+    "ST": "prop.stop"
+   },
+   "key": "8b607c2ae8c8",
+   "recipe": "make_win",
+   "score": 24.46,
+   "pushes": 12,
+   "moves": 67,
+   "dead": 0.872,
+   "rules": 2,
+   "rule_changes": 1,
+   "states": 3610,
+   "solution": "RUULDDLUUULLDDLLURDRDDDRRUUUUULLDDDULLDRURUURRRDDDDRDLLLRUUUUULLDLL"
+  },
+  {
+   "width": 10,
+   "height": 7,
+   "map": [
+    ". . . . . . . . . .",
+    ". . . . . WI . . . .",
+    ". . . . . . . . . .",
+    ". . . IS . H # . . .",
+    ". . . . . . # . . .",
+    ". . . . R . # RO . .",
+    "WA IS ST . . . . HE IS YO"
+   ],
+   "legend": {
+    "WI": "prop.win",
+    "IS": "op.is",
+    "H": "obj.hero",
+    "#": "obj.wall",
+    "R": "obj.rock",
+    "RO": "noun.rock",
+    "WA": "noun.wall",
+    "ST": "prop.stop",
+    "HE": "noun.hero",
+    "YO": "prop.you"
+   },
+   "key": "66559a85a77c",
+   "recipe": "make_win",
+   "score": 23.24,
+   "pushes": 14,
+   "moves": 47,
+   "dead": 0.624,
+   "rules": 2,
+   "rule_changes": 1,
+   "states": 3541,
+   "solution": "LUUURDLLLDDRDRULURRRRURDURDLDURDLDURDLLUULLLDDD"
+  },
+  {
+   "width": 8,
+   "height": 7,
+   "map": [
+    ". . . . # HE IS YO",
+    ". B . . # . . .",
+    ". . . . . . . .",
+    ". . H . . . . .",
+    ". . . # # # # .",
+    ". IS . WI . BU . .",
+    "WA IS ST . . . . ."
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "HE": "noun.hero",
+    "IS": "op.is",
+    "YO": "prop.you",
+    "B": "obj.bug",
+    "H": "obj.hero",
+    "WI": "prop.win",
+    "BU": "noun.bug",
+    "WA": "noun.wall",
+    "ST": "prop.stop"
+   },
+   "key": "111c43e3c766",
+   "recipe": "make_win",
+   "score": 20.9,
+   "pushes": 13,
+   "moves": 63,
+   "dead": 0.582,
+   "rules": 2,
+   "rule_changes": 1,
+   "states": 353,
+   "solution": "LLDDRRRRDRRRUUUDDDLLLURLLLUURRRRRDDUULUURDDLLLLLDDRRRRLLLLLUUUU"
+  }
+ ]
+}
