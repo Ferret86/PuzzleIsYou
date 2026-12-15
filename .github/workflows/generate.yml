@@ -37,14 +37,14 @@ jobs:
         job: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.13"
+          node-version: "22"
       - name: Generate
         run: |
           SEED=$(( ${{ matrix.job.seed }} + ${{ github.run_number }} * 100 ))
           OUT="${{ matrix.job.out }}_r${{ github.run_number }}"
-          python generate.py --minutes ${{ needs.plan.outputs.minutes }} --seed $SEED --out $OUT ${{ matrix.job.args }}
+          node generate.js --minutes ${{ needs.plan.outputs.minutes }} --seed $SEED --out $OUT ${{ matrix.job.args }}
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.job.out }}
