@@ -1,0 +1,198 @@
+{
+ "tried": 390847,
+ "runs": 56,
+ "options": {
+  "minutes": 120,
+  "run": 480,
+  "seed": 411,
+  "keep": 30,
+  "cap": 90000,
+  "maxPushes": 60,
+  "minIdeas": 3,
+  "minPushes": 14,
+  "need": [
+   "and",
+   "you"
+  ],
+  "size": [
+   [
+    10,
+    8
+   ],
+   [
+    12,
+    9
+   ]
+  ]
+ },
+ "levels": [
+  {
+   "key": "7292b49ac44b",
+   "width": 9,
+   "height": 8,
+   "map": [
+    "TR IS WI . . . IS . PU",
+    ". . . # . # HE IS YO",
+    ". . # WA . IS WI . #",
+    ". . # . H . . . .",
+    ". . . # TR . # . .",
+    ". . T . . # . TR WI",
+    ". . . . # . . IS .",
+    ". . . . . WA IS ST ."
+   ],
+   "legend": {
+    "TR": "noun.tree",
+    "IS": "op.is",
+    "WI": "prop.win",
+    "PU": "prop.push",
+    "#": "obj.wall",
+    "HE": "noun.hero",
+    "YO": "prop.you",
+    "WA": "noun.wall",
+    "H": "obj.hero",
+    "T": "obj.tree",
+    "ST": "prop.stop"
+   },
+   "score": 51.88,
+   "ideas": [
+    "WALL IS WIN (for a while)",
+    "HERO IS PUSH",
+    "TREE IS YOU",
+    "break TREE IS STOP",
+    "break HERO IS YOU"
+   ],
+   "pushes": 16,
+   "moves": 49,
+   "switches": 12,
+   "bridges": 0,
+   "dead": 0.833,
+   "positions": 3284,
+   "solution": "UUURRLLDDDDRURRULDLLURRDRRDDDLUURULLULLDDRULURDRU"
+  },
+  {
+   "key": "47c6b97c18c0",
+   "width": 12,
+   "height": 8,
+   "map": [
+    ". . . . . . # . . . . .",
+    ". . . . . . HE # . . . .",
+    ". . . . . . . # # . . .",
+    ". . . . . . WI . . . . .",
+    "FL # # . . . . # # # YO .",
+    ". . & H . . # F IS . . #",
+    "HE IS YO . . . # . . # . .",
+    ". IS . # . . . WA IS ST # ."
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "HE": "noun.hero",
+    "WI": "prop.win",
+    "FL": "noun.flower",
+    "YO": "prop.you",
+    "&": "op.and",
+    "H": "obj.hero",
+    "F": "obj.flower",
+    "IS": "op.is",
+    "WA": "noun.wall",
+    "ST": "prop.stop"
+   },
+   "score": 42.77,
+   "ideas": [
+    "FLOWER IS YOU",
+    "FLOWER IS WIN",
+    "break HERO IS YOU"
+   ],
+   "pushes": 20,
+   "moves": 107,
+   "switches": 14,
+   "bridges": 0,
+   "dead": 0.821,
+   "positions": 11892,
+   "solution": "UULLLDURRRRRRRRRURRDLLLRRDULLLRRRDDUULLLLULDRDLULDDRURURRRRDDLLRRUULLLLLLLLLLDDRRRUULLLLLLLLLLDDRRLLUURRRDD"
+  },
+  {
+   "key": "433b6359e6e9",
+   "width": 10,
+   "height": 8,
+   "map": [
+    ". . # H . . BU IS WI .",
+    ". . . # . . # HE IS YO",
+    ". . # . IS # . . # .",
+    ". . . # & WI . . . #",
+    ". B # . HE # . IS BU &",
+    ". . . . BU # . YO IS .",
+    ". # . . . & WA IS ST .",
+    "# . B . . . # # . &"
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "H": "obj.hero",
+    "BU": "noun.bug",
+    "IS": "op.is",
+    "WI": "prop.win",
+    "HE": "noun.hero",
+    "YO": "prop.you",
+    "&": "op.and",
+    "B": "obj.bug",
+    "WA": "noun.wall",
+    "ST": "prop.stop"
+   },
+   "score": 42.21,
+   "ideas": [
+    "HERO IS STOP (for a while)",
+    "WALL IS YOU",
+    "break BUG IS STOP",
+    "break WALL IS STOP"
+   ],
+   "pushes": 8,
+   "moves": 18,
+   "switches": 6,
+   "bridges": 0,
+   "dead": 0.867,
+   "positions": 495,
+   "solution": "RDDDRRDDRLUUURDRDL"
+  },
+  {
+   "key": "d2df875fdb9b",
+   "width": 9,
+   "height": 8,
+   "map": [
+    ". WA IS ST . # # . .",
+    ". . FE IS WI . & H #",
+    "WA . . . PU # . # .",
+    ". WA . YO . # PU . .",
+    ". # TR # . . # . .",
+    ". FE . # . . # . .",
+    ". . . . FE # . . .",
+    "# HE IS YO . . . . ."
+   ],
+   "legend": {
+    "WA": "noun.wall",
+    "IS": "op.is",
+    "ST": "prop.stop",
+    "#": "obj.wall",
+    "FE": "noun.fence",
+    "WI": "prop.win",
+    "&": "op.and",
+    "H": "obj.hero",
+    "PU": "prop.push",
+    "YO": "prop.you",
+    "TR": "noun.tree",
+    "HE": "noun.hero"
+   },
+   "score": 41.78,
+   "ideas": [
+    "WALL IS WIN",
+    "WALL IS YOU",
+    "break FENCE IS WIN"
+   ],
+   "pushes": 18,
+   "moves": 48,
+   "switches": 13,
+   "bridges": 0,
+   "dead": 0.948,
+   "positions": 4658,
+   "solution": "LLLDDULLDDDLDLUUURURDURRDLULLDLDDRRUDLLUURURRDRU"
+  }
+ ]
+}

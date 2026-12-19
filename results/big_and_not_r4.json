@@ -1,0 +1,160 @@
+{
+ "tried": 422039,
+ "runs": 56,
+ "options": {
+  "minutes": 120,
+  "run": 480,
+  "seed": 407,
+  "keep": 30,
+  "cap": 90000,
+  "maxPushes": 60,
+  "minIdeas": 3,
+  "minPushes": 14,
+  "need": [
+   "and",
+   "not"
+  ],
+  "size": [
+   [
+    9,
+    7
+   ],
+   [
+    12,
+    8
+   ]
+  ]
+ },
+ "levels": [
+  {
+   "key": "a3f6bfa227ef",
+   "width": 9,
+   "height": 8,
+   "map": [
+    ". WA . IS ST H FE . .",
+    ". . . . WI HE IS YO &",
+    ". . . . NO PU . . .",
+    ". . . . # WI PU . #",
+    ". . . . # . PU . .",
+    ". . . . # # . . .",
+    ". . . # . . # . .",
+    ". . . # K . . . ."
+   ],
+   "legend": {
+    "WA": "noun.wall",
+    "IS": "op.is",
+    "ST": "prop.stop",
+    "H": "obj.hero",
+    "FE": "noun.fence",
+    "WI": "prop.win",
+    "HE": "noun.hero",
+    "YO": "prop.you",
+    "&": "op.and",
+    "NO": "op.not",
+    "PU": "prop.push",
+    "#": "obj.wall",
+    "K": "obj.fence"
+   },
+   "score": 41.76,
+   "ideas": [
+    "WALL IS STOP",
+    "FENCE IS PUSH (for a while)",
+    "FENCE IS NOT PUSH (for a while)",
+    "FENCE IS WIN"
+   ],
+   "pushes": 9,
+   "moves": 24,
+   "switches": 8,
+   "bridges": 0,
+   "dead": 0.838,
+   "positions": 769,
+   "solution": "LLDDRLUURDLDRRDRDRDDDLLL"
+  },
+  {
+   "key": "f6e1cd794811",
+   "width": 9,
+   "height": 8,
+   "map": [
+    "HE IS YO . WI . . # .",
+    ". . . . . # . . .",
+    ". . . . # . . . .",
+    ". . # # F . . . .",
+    ". . . & H # . . .",
+    ". # . # HE # . . .",
+    ". . . . FL & WA IS ST",
+    ". . . TR WA . . . WI"
+   ],
+   "legend": {
+    "HE": "noun.hero",
+    "IS": "op.is",
+    "YO": "prop.you",
+    "WI": "prop.win",
+    "#": "obj.wall",
+    "F": "obj.flower",
+    "&": "op.and",
+    "H": "obj.hero",
+    "FL": "noun.flower",
+    "WA": "noun.wall",
+    "ST": "prop.stop",
+    "TR": "noun.tree"
+   },
+   "score": 36.94,
+   "ideas": [
+    "HERO IS STOP (for a while)",
+    "WALL IS WIN",
+    "break FLOWER IS STOP",
+    "break WALL IS STOP"
+   ],
+   "pushes": 6,
+   "moves": 26,
+   "switches": 4,
+   "bridges": 0,
+   "dead": 0.807,
+   "positions": 607,
+   "solution": "LLDDDRRLLUUURRDUURRRDDDULL"
+  },
+  {
+   "key": "717e239cda05",
+   "width": 11,
+   "height": 7,
+   "map": [
+    ". . WI # . . . . WA IS ST",
+    "FL IS NO YO . . # . . . .",
+    ". . TR & . # . . . . .",
+    ". # . # . . . . . . .",
+    ". FL PU # . H . . . . .",
+    ". . . . # . F . . . .",
+    ". . . . # . . HE IS YO ."
+   ],
+   "legend": {
+    "WI": "prop.win",
+    "#": "obj.wall",
+    "WA": "noun.wall",
+    "IS": "op.is",
+    "ST": "prop.stop",
+    "FL": "noun.flower",
+    "NO": "op.not",
+    "YO": "prop.you",
+    "TR": "noun.tree",
+    "&": "op.and",
+    "PU": "prop.push",
+    "H": "obj.hero",
+    "F": "obj.flower",
+    "HE": "noun.hero"
+   },
+   "score": 30.16,
+   "ideas": [
+    "TREE IS NOT YOU (for a while)",
+    "FLOWER IS WIN",
+    "break FLOWER IS NOT YOU"
+   ],
+   "pushes": 7,
+   "moves": 32,
+   "switches": 5,
+   "bridges": 0,
+   "dead": 0.873,
+   "positions": 3512,
+   "solution": "LUULLDDDLLUUUDDDRRUUULUDRRRDRRDD"
+  }
+ ]
+}

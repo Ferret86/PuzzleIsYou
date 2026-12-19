@@ -1,0 +1,287 @@
+{
+ "tried": 414055,
+ "runs": 54,
+ "options": {
+  "minutes": 120,
+  "run": 480,
+  "seed": 410,
+  "keep": 30,
+  "cap": 90000,
+  "maxPushes": 60,
+  "minIdeas": 3,
+  "minPushes": 14,
+  "need": [
+   "you",
+   "transform"
+  ],
+  "size": [
+   [
+    10,
+    8
+   ],
+   [
+    13,
+    9
+   ]
+  ]
+ },
+ "levels": [
+  {
+   "key": "a72405d5bc60",
+   "width": 11,
+   "height": 9,
+   "map": [
+    ". . . . . . . . # . .",
+    ". . . . . . . . . # .",
+    ". # . . # . . # . FL .",
+    "# . # # H # # . . IS FL",
+    ". . . # . TR . . FE . FL",
+    ". . . . # . . # ST FL #",
+    "# . FL . . T # # IS . .",
+    "IS HE IS YO IS . . . . # .",
+    "WA IS ST # . . . F . . WI"
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "FL": "noun.flower",
+    "H": "obj.hero",
+    "IS": "op.is",
+    "TR": "noun.tree",
+    "FE": "noun.fence",
+    "ST": "prop.stop",
+    "T": "obj.tree",
+    "HE": "noun.hero",
+    "YO": "prop.you",
+    "WA": "noun.wall",
+    "F": "obj.flower",
+    "WI": "prop.win"
+   },
+   "score": 51.55,
+   "ideas": [
+    "FLOWER IS FENCE (for a while)",
+    "TREE IS FLOWER (for a while)",
+    "FLOWER IS WIN",
+    "break FLOWER IS STOP"
+   ],
+   "pushes": 20,
+   "moves": 82,
+   "switches": 12,
+   "bridges": 0,
+   "dead": 0.854,
+   "positions": 8246,
+   "solution": "DRDDLDRUUURRURURLDDDULLLDDDRRDRUUUDDLLLLULULLDRRRDRRRRUUULLLDDLDRRRLLUURURRDDDLLLU"
+  },
+  {
+   "key": "3b8dfde5aba8",
+   "width": 11,
+   "height": 7,
+   "map": [
+    ". . # . . . . . . . .",
+    ". . . . . . . . . . .",
+    ". . . . . . . . B . .",
+    ". . . . . . . . . . .",
+    ". . . . WA . . BU . . LE",
+    "HE IS YO WI IS . . IS . . IS",
+    "H YO RO LE WI . . . YO WI ."
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "B": "obj.bug",
+    "WA": "noun.wall",
+    "BU": "noun.bug",
+    "LE": "noun.leaf",
+    "HE": "noun.hero",
+    "IS": "op.is",
+    "YO": "prop.you",
+    "WI": "prop.win",
+    "H": "obj.hero",
+    "RO": "noun.rock"
+   },
+   "score": 46.5,
+   "ideas": [
+    "WALL IS LEAF (for a while)",
+    "WALL IS ROCK (for a while)",
+    "WALL IS YOU (for a while)",
+    "BUG IS WIN (for a while)",
+    "break WALL IS WIN"
+   ],
+   "pushes": 5,
+   "moves": 12,
+   "switches": 2,
+   "bridges": 0,
+   "dead": 0,
+   "positions": 43,
+   "solution": "RRRRURRUURRU"
+  },
+  {
+   "key": "352fb2285f6e",
+   "width": 11,
+   "height": 8,
+   "map": [
+    "# WA IS ST . . . # FL B F",
+    ". . . . . . . . # IS B",
+    ". . . . . . . . # . .",
+    "H . . . . . . . # # .",
+    "BU . . . . . . # HE . .",
+    ". . . . . . # . . WI .",
+    "HE IS YO . . . . # . WA .",
+    ". . . . . . # . . # ."
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "WA": "noun.wall",
+    "IS": "op.is",
+    "ST": "prop.stop",
+    "FL": "noun.flower",
+    "B": "obj.bug",
+    "F": "obj.flower",
+    "H": "obj.hero",
+    "BU": "noun.bug",
+    "HE": "noun.hero",
+    "WI": "prop.win",
+    "YO": "prop.you"
+   },
+   "score": 43.54,
+   "ideas": [
+    "BUG IS YOU",
+    "FLOWER IS WIN",
+    "break HERO IS YOU"
+   ],
+   "pushes": 34,
+   "moves": 34,
+   "switches": 24,
+   "bridges": 0,
+   "dead": 0.89,
+   "positions": 9508,
+   "solution": "DDRDDLUDDRDDLDRLLDRLULUURURDRUUUUU"
+  },
+  {
+   "key": "a30eada3f937",
+   "width": 12,
+   "height": 8,
+   "map": [
+    ". # IS . HE IS YO # . . . .",
+    ". # WA . . ST . . WA IS ST #",
+    ". FL . . IS LE HE . PU # . .",
+    "H # . FL . # # . # . . #",
+    ". # # . . IS YO # . IS # .",
+    "# . . . F . . . . . . .",
+    ". . . # . . . . . # . .",
+    ". . . . FL IS WI # . . . ."
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "IS": "op.is",
+    "HE": "noun.hero",
+    "YO": "prop.you",
+    "WA": "noun.wall",
+    "ST": "prop.stop",
+    "FL": "noun.flower",
+    "LE": "noun.leaf",
+    "PU": "prop.push",
+    "H": "obj.hero",
+    "F": "obj.flower",
+    "WI": "prop.win"
+   },
+   "score": 42.05,
+   "ideas": [
+    "FLOWER IS LEAF (for a while)",
+    "FLOWER IS YOU (for a while)",
+    "WALL IS FLOWER"
+   ],
+   "pushes": 15,
+   "moves": 47,
+   "switches": 12,
+   "bridges": 0,
+   "dead": 0.859,
+   "positions": 7639,
+   "solution": "URRDRUURRLDRLLDDDRULUUURRDLLDDRULUURRDLULDRDLRR"
+  },
+  {
+   "key": "5fcfd6f43817",
+   "width": 10,
+   "height": 8,
+   "map": [
+    "H # . . . T HE TR WA .",
+    "IS HE IS YO IS . T . IS .",
+    ". . . . # # ST LE ST .",
+    ". . . . # . # . . .",
+    ". . # . . IS . # # .",
+    ". . . # . . . . YO #",
+    ". . . # . . # . TR .",
+    ". . # . WA IS WI . . ."
+   ],
+   "legend": {
+    "H": "obj.hero",
+    "#": "obj.wall",
+    "T": "obj.tree",
+    "HE": "noun.hero",
+    "TR": "noun.tree",
+    "WA": "noun.wall",
+    "IS": "op.is",
+    "YO": "prop.you",
+    "ST": "prop.stop",
+    "LE": "noun.leaf",
+    "WI": "prop.win"
+   },
+   "score": 37.85,
+   "ideas": [
+    "HERO IS STOP (for a while)",
+    "TREE IS LEAF (for a while)",
+    "TREE IS STOP",
+    "break WALL IS STOP"
+   ],
+   "pushes": 6,
+   "moves": 12,
+   "switches": 3,
+   "bridges": 0,
+   "dead": 0.716,
+   "positions": 2466,
+   "solution": "DRRRRURRLLDD"
+  },
+  {
+   "key": "7571125b205f",
+   "width": 9,
+   "height": 9,
+   "map": [
+    ". . BU # . . . . .",
+    ". BU . H # . . . .",
+    "ST . FL FL . # # . .",
+    ". # . # . # FE . .",
+    ". # FE . # . K # .",
+    ". . . IS # . . # .",
+    ". IS PU . K # # . .",
+    "HE IS YO FE . . . . .",
+    ". . WI PU . . WA IS ST"
+   ],
+   "legend": {
+    "BU": "noun.bug",
+    "#": "obj.wall",
+    "H": "obj.hero",
+    "ST": "prop.stop",
+    "FL": "noun.flower",
+    "FE": "noun.fence",
+    "K": "obj.fence",
+    "IS": "op.is",
+    "PU": "prop.push",
+    "HE": "noun.hero",
+    "YO": "prop.you",
+    "WI": "prop.win",
+    "WA": "noun.wall"
+   },
+   "score": 34.21,
+   "ideas": [
+    "FENCE IS YOU",
+    "HERO IS WIN",
+    "break HERO IS YOU"
+   ],
+   "pushes": 21,
+   "moves": 48,
+   "switches": 15,
+   "bridges": 0,
+   "dead": 0.844,
+   "positions": 4490,
+   "solution": "LLULDDRRDDRDLLRUUULLDURRDDDLDURUUULLDDLULUUULLDD"
+  }
+ ]
+}
