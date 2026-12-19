@@ -11,6 +11,7 @@ Lange Lösungen zählen wenig. Entscheidend sind **nötige Ideen**: Eine Regel z
 - eine Regel bilden (zusätzlich belohnt, wenn man sie später wieder auflösen muss)
 - eine vorhandene Regel zerstören
 - eine Brücke ins Wasser bauen
+- etwas schmelzen lassen
 
 Pluspunkte gibt es außerdem für Sackgassen und für Abwechslung beim Schieben, Abzüge für viele Teile und für unübersichtlich viele Stellungen.
 
@@ -26,6 +27,7 @@ Pluspunkte gibt es außerdem für Sackgassen und für Abwechslung beim Schieben,
   - `PUSH`: wird geschoben.
   - `SINK`: Was ins Wasser fällt, bleibt als begehbare Brücke liegen. Der Held ist dort verloren, das Wasser bleibt. Bei allem anderen als Wasser verschwinden beide.
   - `DEFEAT`: Was YOU ist und es berührt, ist verloren.
+  - `HOT` und `MELT`: Was MELT ist, verschwindet auf einem Feld mit etwas, das HOT ist. Heißes darf auch in ein Feld, das nur etwas Schmelzendes versperrt.
 - Wörter lassen sich immer schieben und schwimmen auf dem Wasser.
 - Ist nichts mehr YOU, ist das Rätsel verloren.
 

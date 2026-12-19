@@ -13,7 +13,7 @@
 //   --workers N     threads (all cores)            --seed S    random seed (1)
 //   --out NAME      results/NAME.json              --keep N    puzzles to keep (30)
 //   --size AxB-CxD  smallest and largest grid      --cap N     most positions per puzzle (120000)
-//   --need LIST     wanted ingredients: water, defeat, and, not, transform, you
+//   --need LIST     wanted ingredients: water, defeat, hot, and, not, transform, you
 //   --min-ideas N   fewest necessary ideas (3)     --max-pushes N (60)
 //   --min-pushes N  prefer puzzles with at least N pushes (0)
 "use strict";
@@ -26,7 +26,7 @@ const obj = kind => 1 + E.KINDS.indexOf(kind);
 const isWord = c => c > E.WORD0;
 const THINGS = ["flower", "rock", "leaf", "fence", "bug", "tree"];
 const TOKEN = { HERO: "HE", FLOWER: "FL", WALL: "WA", ROCK: "RO", LEAF: "LE", FENCE: "FE", BUG: "BU", TREE: "TR", WATER: "WT",
-  IS: "IS", AND: "&", NOT: "NO", YOU: "YO", WIN: "WI", STOP: "ST", PUSH: "PU", SINK: "SI", DEFEAT: "DF" };
+  IS: "IS", AND: "&", NOT: "NO", YOU: "YO", WIN: "WI", STOP: "ST", PUSH: "PU", SINK: "SI", DEFEAT: "DF", HOT: "HO", MELT: "ML" };
 const GLYPH = { hero: "H", flower: "F", wall: "#", rock: "R", leaf: "L", fence: "K", bug: "B", tree: "T", water: "~" };
 
 function rng(seed) {
@@ -73,6 +73,15 @@ function seedBoard(R, o) {
     loose.push(N(b), "IS", "PUSH"); drop(obj(b), 1); drop(obj(b), 1);
   }
   if (need.has("defeat")) { line([N(c), "IS", "DEFEAT"]); for (let i = R.int(1, 3); i--;) drop(obj(c), 0); }
+  if (need.has("hot")) {                   // a barrier that melts, and something hot that can be pushed
+    line([N(c), "IS", "STOP"]);
+    if (R() < 0.6) line([N(c), "IS", "MELT"]); else loose.push(N(c), "IS", "MELT");
+    if (R() < 0.5) line([N(b), "IS", "HOT"]); else loose.push("IS", "HOT");
+    const across = R() < 0.4, at = across ? R.int(2, h - 3) : R.int(3, w - 3), all = R() < 0.4, len = across ? w : h, gap = R.int(0, len - 1);
+    for (let k = 0; k < len; k++) { const u = across ? k : at, v = across ? at : k; if (free(u, v)) g[v * w + u] = obj(all || k === gap ? c : "wall"); }
+    if (!need.has("water")) loose.push(N(b), "IS", "PUSH");
+    drop(obj(b), 1);
+  }
   if (need.has("and")) loose.push("AND");
   if (need.has("not")) loose.push("NOT");
   if (R() < 0.5) line([N(a), "IS", "WIN"]); else loose.push(N(a), "IS", "WIN");
@@ -106,6 +115,7 @@ function mutate(R, b, o) {
       if (g.includes(obj("wall"))) pool.push("WALL");
       if (o.need.includes("water")) pool.push("SINK", "WATER");
       if (o.need.includes("defeat")) pool.push("DEFEAT");
+      if (o.need.includes("hot")) pool.push("HOT", "MELT");
       if (o.need.includes("and")) pool.push("AND", "AND");
       if (o.need.includes("not")) pool.push("NOT", "NOT");
       const c = word(R.pick(pool)), words = full.filter(i => isWord(g[i]));
@@ -136,7 +146,7 @@ function judge(b, o, cap) {
   if (!sol.ok || sol.pushes < 2 || sol.pushes > o.maxPushes) return null;
   const R = L.ruleList;
   if (sol.path.some(i => R[i].conflict)) return null;        // A IS B and A IS C at once: unclear, so not used
-  const without = test => { const bad = new Uint8Array(R.length); for (let i = 0; i < R.length; i++) bad[i] = test(R[i]) ? 1 : 0; return !L.winnable(g, bad, false); };
+  const without = test => { const bad = new Uint8Array(R.length); for (let i = 0; i < R.length; i++) bad[i] = test(R[i]) ? 1 : 0; return !L.winnable(g, bad, 0); };
 
   // Necessary ideas along the solution.
   const first = new Set(R[sol.path[0]].list), last = new Set(R[sol.path[sol.path.length - 1]].list);
@@ -160,21 +170,24 @@ function judge(b, o, cap) {
     if (group.has(sig)) continue;
     group.add(sig); if (id >> 6 === (id & 63) >> 1) self++; else brk++; ideas.push("break " + E.ruleText(id));
   }
-  const bridge = sol.bridges > 0 && !L.winnable(g, null, true) ? 1 : 0;
+  const bridge = sol.bridges > 0 && !L.winnable(g, null, 1) ? 1 : 0;
   if (bridge) ideas.push("bridge x" + sol.bridges);
+  const melt = sol.melts > 0 && !L.winnable(g, null, 2) ? 1 : 0;
+  if (melt) ideas.push("melt x" + sol.melts);
 
   const used = new Set();
   for (const i of sol.path) for (const id of R[i].list) { if (id & 1) used.add("not"); const p = (id & 63) >> 1; if (p === E.P0 + 5) used.add("defeat"); }
   if (bridge) used.add("water");
+  if (melt) used.add("hot");                                 // HOT and MELT as a mere store of words do not count
   if (sol.transforms) used.add("transform");
   if (sol.you > 1) used.add("you");
   if (b.g.includes(word("AND")) && usesAnd(L, sol)) used.add("and");
   const met = o.need.filter(x => used.has(x)).length;
 
   const dead = L.dead(g), tiles = b.g.filter(Boolean).length, words = b.g.filter(isWord).length;
-  const count = form + brk + bridge;
+  const count = form + brk + bridge + melt;
   const score = 6 * Math.min(count, 8) + 4 * Math.min(temp, 3) + 2 * Math.min(brk, 2) + Math.min(sol.bridges, 3)
-    + 7 * met + 3 * Math.min(sol.transforms, 2) + 0.4 * Math.min(sol.switches, 25) + 0.15 * Math.min(sol.pushes, 40)
+    + 7 * met + 4 * melt - (o.need.includes("hot") && !melt ? 15 : 0) + 3 * Math.min(sol.transforms, 2) + 0.4 * Math.min(sol.switches, 25) + 0.15 * Math.min(sol.pushes, 40)
     - 0.8 * Math.max(0, o.minPushes - sol.pushes) + 8 * dead - 1.5 * self - 0.12 * tiles - 0.45 * Math.max(0, words - 12) - 0.01 * b.w * b.h
     - 60 * Math.max(0, dead - 0.95)                         // one wrong push and all is lost: no fun
     - 0.7 * Math.max(0, Math.log2(g.count / 3000));         // few positions, many ideas: an elegant puzzle

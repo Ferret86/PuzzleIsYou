@@ -1,66 +1,66 @@
 {
-  "run": 4,
+  "run": 5,
   "minutes": 120,
   "jobs": [
     {
-      "out": "big_water_and",
+      "out": "hot",
       "seed": 1,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,and --size 10x8-12x9"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot --size 8x7-10x8"
     },
     {
-      "out": "big_water_not",
+      "out": "hot_small",
       "seed": 2,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,not --size 10x8-12x9"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot --size 7x6-9x7"
     },
     {
-      "out": "big_water_you",
+      "out": "hot_and",
       "seed": 3,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,you --size 10x8-13x9"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot,and --size 8x7-10x8"
     },
     {
-      "out": "big_water_transform",
+      "out": "hot_not",
       "seed": 4,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,transform --size 10x8-13x9"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot,not --size 8x7-10x8"
     },
     {
-      "out": "big_water_defeat",
+      "out": "hot_transform",
       "seed": 5,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,defeat --size 10x8-12x9"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot,transform --size 8x7-10x8"
     },
     {
-      "out": "big_not_defeat",
+      "out": "hot_you",
       "seed": 6,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need not,defeat --size 9x7-12x8"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot,you --size 8x7-10x8"
     },
     {
-      "out": "big_and_not",
+      "out": "hot_water",
       "seed": 7,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need and,not --size 9x7-12x8"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot,water --size 8x7-10x8"
     },
     {
-      "out": "big_defeat_transform",
+      "out": "hot_defeat",
       "seed": 8,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need defeat,transform --size 10x8-12x9"
+      "args": "--run 240 --cap 60000 --min-ideas 3 --min-pushes 8 --need hot,defeat --size 8x7-10x8"
     },
     {
-      "out": "big_defeat_you",
+      "out": "big_hot_water",
       "seed": 9,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need defeat,you --size 10x8-12x9"
+      "args": "--run 420 --cap 90000 --min-ideas 3 --min-pushes 12 --need hot,water --size 10x8-12x9"
     },
     {
-      "out": "big_you_transform",
+      "out": "big_hot_transform",
       "seed": 10,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need you,transform --size 10x8-13x9"
+      "args": "--run 420 --cap 90000 --min-ideas 3 --min-pushes 12 --need hot,transform --size 10x8-12x9"
     },
     {
-      "out": "big_and_you",
+      "out": "big_hot_you",
       "seed": 11,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need and,you --size 10x8-12x9"
+      "args": "--run 420 --cap 90000 --min-ideas 3 --min-pushes 12 --need hot,you --size 10x8-12x9"
     },
     {
-      "out": "big_water_you_transform",
+      "out": "big_hot_water_transform",
       "seed": 12,
-      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,you,transform --size 10x8-13x9"
+      "args": "--run 420 --cap 90000 --min-ideas 3 --min-pushes 12 --need hot,water,transform --size 10x8-12x9"
     }
   ]
 }

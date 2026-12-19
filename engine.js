@@ -2,19 +2,20 @@
 //
 // Objects stand on a grid, word tiles form sentences (left-to-right or top-to-bottom):
 //   NOUN (AND NOUN)* IS [NOT] WORD (AND [NOT] WORD)*      WORD = property or noun
-// Properties: YOU, WIN, STOP, PUSH, SINK, DEFEAT. NOUN IS NOUN transforms.
+// Properties: YOU, WIN, STOP, PUSH, SINK, DEFEAT, HOT, MELT. NOUN IS NOUN transforms.
 // Water with SINK: a thing landing in it becomes a bridge (both turn into plain floor);
 // the hero is lost and the water stays. SINK on anything else removes the whole cell.
+// A HOT thing removes MELT things on its cell, and may enter a cell that only MELT things STOP.
 "use strict";
 
 const KINDS = ["hero", "flower", "wall", "rock", "leaf", "fence", "bug", "tree", "water"];
-const PROPS = ["you", "win", "stop", "push", "sink", "defeat"];
+const PROPS = ["you", "win", "stop", "push", "sink", "defeat", "hot", "melt"];
 const NK = KINDS.length;
 const HERO = 0, WATER = 8;
 // Word codes: nouns 0..8, then IS AND NOT, then the properties.
 const IS = NK, AND = NK + 1, NOT = NK + 2, P0 = NK + 3;
 const NW = P0 + PROPS.length;
-const YOU = 1, WIN = 2, STOP = 4, PUSH = 8, SINK = 16, DEFEAT = 32;
+const YOU = 1, WIN = 2, STOP = 4, PUSH = 8, SINK = 16, DEFEAT = 32, HOT = 64, MELT = 128;
 const WORD0 = 16;                       // object type: kind 0..8, word = WORD0 + code
 const GONE = 255;
 const WORDS = [...KINDS, "is", "and", "not", ...PROPS].map(s => s.toUpperCase());
@@ -49,7 +50,7 @@ class Level {
     this.prev = new Int32Array(w * h);
     this.open = new Int32Array(h); this.goal = new Int32Array(h); this.fill = new Int32Array(h);
     this.rowOf = Uint8Array.from({ length: w * h }, (_, i) => (i / w) | 0);
-    this.movedText = false; this.bridged = false; this.transformed = false;
+    this.movedText = false; this.bridged = false; this.melted = false; this.transformed = false;
   }
 
   // --- Sentences ---
@@ -126,13 +127,13 @@ class Level {
 
   // --- One turn, in place ---
   canMove(s, p, i, d, depth) {
-    const { n, w, h } = this;
+    const { n, w, h } = this, hot = p[s[n + i]] & HOT;
     const x = s[i] % w + DX[d], y = ((s[i] / w) | 0) + DY[d];
     if (depth > 64 || x < 0 || y < 0 || x >= w || y >= h) return false;
     const t = y * w + x;
     for (let j = 0; j < n; j++) if (s[j] === t && j !== i && s[n + j] !== GONE) {
       const q = p[s[n + j]];
-      if (q & PUSH) { if (!this.canMove(s, p, j, d, depth + 1)) return false; } else if (q & STOP) return false;
+      if (q & PUSH) { if (!this.canMove(s, p, j, d, depth + 1)) return false; } else if (q & STOP && !(hot && q & MELT)) return false;
     }
     return true;
   }
@@ -156,13 +157,13 @@ class Level {
 
   step(s, d, r0) {
     const n = this.n, r = r0 || this.rules(s), p = r.props;
-    this.movedText = this.bridged = this.transformed = false;
+    this.movedText = this.bridged = this.melted = this.transformed = false;
     let movers = [];
     for (let i = 0; i < n; i++) if (s[n + i] !== GONE && p[s[n + i]] & YOU) movers.push(i);
     for (const i of movers) if (this.canMove(s, p, i, d, 0)) this.doMove(s, p, i, d);
     const q = this.movedText ? this.rules(s) : r;
     if (q.turns) this.transform(s, q);
-    if (q.all & (SINK | DEFEAT)) this.destroy(s, q);
+    if (q.all & (SINK | DEFEAT) || q.all & HOT && q.all & MELT) this.destroy(s, q);
     return q;
   }
 
@@ -185,15 +186,16 @@ class Level {
       const t = s[n + i];
       if (t >= NK) continue;
       count[s[i]]++;
-      flags[s[i]] |= p[t] & (SINK | DEFEAT) | (t === WATER ? 1 : t === HERO ? 2 : 4);
+      flags[s[i]] |= p[t] & (SINK | DEFEAT | HOT) | (t === WATER ? 1 : t === HERO ? 2 : 4);
     }
     for (let i = 0; i < n; i++) {
       const t = s[n + i], f = flags[s[i]];
-      if (t >= NK || !(f & (SINK | DEFEAT))) continue;
+      if (t >= NK || !(f & (SINK | DEFEAT | HOT))) continue;
       if (f & SINK && f & 1) {
         if (f & 4) { if (t !== HERO) { s[n + i] = GONE; this.bridged = true; } } else if (t === HERO) s[n + i] = GONE;
       } else if (f & SINK && count[s[i]] > 1) s[n + i] = GONE;
       else if (f & DEFEAT && p[t] & YOU) s[n + i] = GONE;
+      if (f & HOT && p[t] & MELT) { s[n + i] = GONE; this.melted = true; }
     }
   }
 
@@ -213,18 +215,19 @@ class Level {
     const n = this.n, p = r.props;
     let w = -1;
     for (let i = 0; i < n; i++) if (s[n + i] < NK && p[s[n + i]] & YOU) { if (w >= 0) return -1; w = i; }
-    if (w < 0 || p[s[n + w]] & SINK || this.pending(s, r)) return -1;
+    if (w < 0 || p[s[n + w]] & SINK || (p[s[n + w]] & (HOT | MELT)) === (HOT | MELT) || this.pending(s, r)) return -1;
     return w;
   }
 
   // Cells the walker reaches without pushing. prev[cell] = cell*4+dir it came from, -1 = not reached.
   region(s, r, wi, out) {
-    const { n, w, h, flags, prev } = this, p = r.props;
+    const { n, w, h, flags, prev } = this, p = r.props, me = p[s[n + wi]];
+    const touch = (me & HOT ? MELT : 0) | (me & MELT ? HOT : 0);       // walking there is not free
     flags.fill(0); prev.fill(-1);
     for (let i = 0; i < n; i++) if (i !== wi && s[n + i] !== GONE) {
       const q = p[s[n + i]];
-      flags[s[i]] |= q & (PUSH | STOP | SINK | DEFEAT) ? 1 : 0;
-      if (q & PUSH) flags[s[i]] |= 2;
+      flags[s[i]] |= q & (PUSH | STOP | SINK | DEFEAT | touch) ? 1 : 0;
+      if (q & PUSH || me & HOT && q & MELT) flags[s[i]] |= 2;
       if (q & WIN) flags[s[i]] |= 4;
     }
     let k = 0, win = -1;
@@ -247,13 +250,14 @@ class Level {
   // The same area as region(), as one bit mask per row: much quicker. Returns the smallest
   // cell in it, or -1 if it contains a WIN cell.
   area(s, r, wi) {
-    const { n, w, h, open, goal, fill } = this, p = r.props, all = (1 << w) - 1;
+    const { n, w, h, open, goal, fill } = this, p = r.props, all = (1 << w) - 1, me = p[s[n + wi]];
+    const shut = 60 | (me & HOT ? MELT : 0) | (me & MELT ? HOT : 0);
     for (let y = 0; y < h; y++) { open[y] = all; goal[y] = 0; fill[y] = 0; }
     for (let i = 0; i < n; i++) if (i !== wi && s[n + i] !== GONE) {
       const q = p[s[n + i]];
-      if (q & 62) {
+      if (q & (shut | WIN)) {
         const y = this.rowOf[s[i]], bit = 1 << s[i] - y * w;
-        if (q & 60) open[y] &= ~bit;
+        if (q & shut) open[y] &= ~bit;
         if (q & WIN) goal[y] |= bit;
       }
     }
@@ -283,7 +287,7 @@ class Level {
     const { n, w, h } = this, size = 2 * n;
     let room = 4096, pool = new Uint8Array(room * size);
     const parent = [-1], action = [-1], depth = [0], rule = [], state = [];     // state: 0 open, 1 won, 2 lost
-    const edgeAt = [0], edges = [], how = [];                  // how: 1 = this step built a bridge
+    const edgeAt = [0], edges = [], how = [];                  // how: 1 = this step built a bridge, 2 = something melted
     let mask = 16383, table = new Int32Array(mask + 1).fill(-1), h1 = new Int32Array(room), h2 = new Int32Array(room);
     const out = new Int32Array(w * h), tmp = new Uint8Array(size);
     let count = 0, firstWin = -1;
@@ -322,7 +326,7 @@ class Level {
       if (!state[e]) {
         const r = this.ruleList[rule[e]], base = pool.slice(e * size, e * size + size);
         const push = (act) => {
-          const before = count, q = this.step(tmp, act & 3, r), br = this.bridged ? 1 : 0;
+          const before = count, q = this.step(tmp, act & 3, r), br = (this.bridged ? 1 : 0) | (this.melted ? 2 : 0);
           const id = add(tmp, q);
           if (id === e) return;
           if (id >= before) { parent[id] = e; action[id] = act; depth[id] = depth[e] + 1; if (state[id] === 1 && firstWin < 0) firstWin = id; }
@@ -353,7 +357,8 @@ class Level {
   }
 
   // Can the puzzle still be won if some positions / steps are forbidden?
-  winnable(g, ruleBad, noBridge) {
+  // noStep: 1 = without building a bridge, 2 = without melting anything.
+  winnable(g, ruleBad, noStep) {
     if (ruleBad && ruleBad[g.rule[0]]) return false;
     const seen = new Uint8Array(g.count), todo = [0];
     seen[0] = 1;
@@ -362,7 +367,7 @@ class Level {
       if (g.state[e] === 1) return true;
       for (let k = g.edgeAt[e]; k < g.edgeAt[e + 1]; k++) {
         const t = g.edges[k];
-        if (seen[t] || ruleBad && ruleBad[g.rule[t]] || noBridge && g.how[k]) continue;
+        if (seen[t] || ruleBad && ruleBad[g.rule[t]] || noStep & g.how[k]) continue;
         seen[t] = 1; todo.push(t);
       }
     }
@@ -389,7 +394,7 @@ class Level {
     for (let e = g.firstWin; g.parent[e] >= 0; e = g.parent[e]) acts.push(g.action[e]);
     acts.reverse();
     const s = this.start.slice(), out = new Int32Array(this.w * this.h);
-    let r = this.rules(s), moves = "", bridges = 0, transforms = 0, switches = 0, last = -1;
+    let r = this.rules(s), moves = "", bridges = 0, melts = 0, transforms = 0, switches = 0, last = -1;
     const path = [r.index], you = new Set(), log = [];
     const walk = cell => {
       const wi = this.walker(s, r); this.region(s, r, wi, out);
@@ -405,6 +410,7 @@ class Level {
       const before = s.slice();
       r = this.step(s, a & 3, r); moves += LETTER[a & 3];
       if (this.bridged) bridges++;
+      if (this.melted) melts++;
       if (this.transformed) transforms++;
       let hit = -1;
       for (let i = 0; i < this.n; i++) if (s[i] !== before[i] && !(before[this.n + i] < NK && this.ruleList[path[path.length - 1]].props[before[this.n + i]] & YOU)) { hit = i; break; }
@@ -417,7 +423,7 @@ class Level {
       const wi = this.walker(s, r);
       if (wi >= 0) { this.region(s, r, wi, out); if (this.winCell >= 0) walk(this.winCell); }
     }
-    return { ok: this.outcome(s, r) === 1, moves, path, bridges, transforms, switches, you: you.size, pushes: acts.length };
+    return { ok: this.outcome(s, r) === 1, moves, path, bridges, melts, transforms, switches, you: you.size, pushes: acts.length };
   }
 }
 
