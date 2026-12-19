@@ -1,66 +1,66 @@
 {
-  "run": 3,
+  "run": 4,
   "minutes": 120,
   "jobs": [
     {
-      "out": "water",
+      "out": "big_water_and",
       "seed": 1,
-      "args": "--run 300 --cap 60000 --need water --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,and --size 10x8-12x9"
     },
     {
-      "out": "water_and",
+      "out": "big_water_not",
       "seed": 2,
-      "args": "--run 300 --cap 60000 --need water,and --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,not --size 10x8-12x9"
     },
     {
-      "out": "water_not",
+      "out": "big_water_you",
       "seed": 3,
-      "args": "--run 300 --cap 60000 --need water,not --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,you --size 10x8-13x9"
     },
     {
-      "out": "water_transform",
+      "out": "big_water_transform",
       "seed": 4,
-      "args": "--run 300 --cap 60000 --need water,transform --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,transform --size 10x8-13x9"
     },
     {
-      "out": "water_you",
+      "out": "big_water_defeat",
       "seed": 5,
-      "args": "--run 300 --cap 60000 --need water,you --size 9x7-11x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,defeat --size 10x8-12x9"
     },
     {
-      "out": "and_not",
+      "out": "big_not_defeat",
       "seed": 6,
-      "args": "--run 300 --cap 60000 --need and,not --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need not,defeat --size 9x7-12x8"
     },
     {
-      "out": "not_defeat",
+      "out": "big_and_not",
       "seed": 7,
-      "args": "--run 300 --cap 60000 --need not,defeat --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need and,not --size 9x7-12x8"
     },
     {
-      "out": "defeat_you",
+      "out": "big_defeat_transform",
       "seed": 8,
-      "args": "--run 300 --cap 60000 --need defeat,you --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need defeat,transform --size 10x8-12x9"
     },
     {
-      "out": "transform_you",
+      "out": "big_defeat_you",
       "seed": 9,
-      "args": "--run 300 --cap 60000 --need transform,you --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need defeat,you --size 10x8-12x9"
     },
     {
-      "out": "and_transform",
+      "out": "big_you_transform",
       "seed": 10,
-      "args": "--run 300 --cap 60000 --need and,transform --size 8x7-10x8"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need you,transform --size 10x8-13x9"
     },
     {
-      "out": "long_you",
+      "out": "big_and_you",
       "seed": 11,
-      "args": "--run 300 --cap 60000 --need you,transform --size 9x8-12x9 --min-pushes 16"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need and,you --size 10x8-12x9"
     },
     {
-      "out": "long_water",
+      "out": "big_water_you_transform",
       "seed": 12,
-      "args": "--run 300 --cap 60000 --need water,transform --size 9x8-12x9 --min-pushes 16"
+      "args": "--run 480 --cap 90000 --min-ideas 3 --min-pushes 14 --need water,you,transform --size 10x8-13x9"
     }
   ]
 }

@@ -74,101 +74,6 @@
    "solution": "ULRULLRRDDLLULRRULDL"
   },
   {
-   "key": "5eb7f59e8aed",
-   "width": 8,
-   "height": 7,
-   "map": [
-    "WA IS ST H . HE IS YO",
-    ". TR IS . . . . TR",
-    ". FE IS ~ PU K FL .",
-    ". FE WI # . # T .",
-    ". . WT ST # . ST .",
-    "WA WT . T T TR T ~",
-    "# FL . IS . WT IS SI"
-   ],
-   "legend": {
-    "WA": "noun.wall",
-    "IS": "op.is",
-    "ST": "prop.stop",
-    "H": "obj.hero",
-    "HE": "noun.hero",
-    "YO": "prop.you",
-    "TR": "noun.tree",
-    "FE": "noun.fence",
-    "~": "obj.water",
-    "PU": "prop.push",
-    "K": "obj.fence",
-    "FL": "noun.flower",
-    "WI": "prop.win",
-    "#": "obj.wall",
-    "T": "obj.tree",
-    "WT": "noun.water",
-    "SI": "prop.sink"
-   },
-   "score": 75.18,
-   "ideas": [
-    "FENCE IS PUSH (for a while)",
-    "TREE IS FENCE (for a while)",
-    "WATER IS WATER",
-    "TREE IS PUSH",
-    "FENCE IS WIN",
-    "break WATER IS SINK",
-    "bridge x1"
-   ],
-   "pushes": 29,
-   "moves": 127,
-   "switches": 22,
-   "bridges": 1,
-   "dead": 0.991,
-   "positions": 21478,
-   "solution": "RDRRDLLURRDLRRDDLDLRURUULLLLULRRRRDDRDDLRUULDRDLUUULLLULDDLDDRLUURURRRRDDDDLRUUUULLLLDLDDRRLUUDDRRLLUUUDDDRRRDRUUURULLLLRRRDDDD"
-  },
-  {
-   "key": "eedc3d10b0d4",
-   "width": 8,
-   "height": 7,
-   "map": [
-    "WT IS SI . . WA IS ST",
-    ". . . # H HE IS YO",
-    ". . # WI WT . # .",
-    ". . . FL FL F . ~",
-    "~ . IS IS ~ F F WI",
-    "# PU ~ . # # ~ #",
-    ". # . . . ~ . ."
-   ],
-   "legend": {
-    "WT": "noun.water",
-    "IS": "op.is",
-    "SI": "prop.sink",
-    "WA": "noun.wall",
-    "ST": "prop.stop",
-    "#": "obj.wall",
-    "H": "obj.hero",
-    "HE": "noun.hero",
-    "YO": "prop.you",
-    "WI": "prop.win",
-    "FL": "noun.flower",
-    "F": "obj.flower",
-    "~": "obj.water",
-    "PU": "prop.push"
-   },
-   "score": 70.88,
-   "ideas": [
-    "FLOWER IS PUSH (for a while)",
-    "WATER IS PUSH (for a while)",
-    "WATER IS FLOWER (for a while)",
-    "FLOWER IS WIN",
-    "bridge x3"
-   ],
-   "pushes": 27,
-   "moves": 92,
-   "switches": 21,
-   "bridges": 3,
-   "dead": 0.91,
-   "positions": 5585,
-   "solution": "DRDLLDLRURRRDLLULLDRURRRDDDLLLUUDDRRRUULULLRRDLRRDDLLLUULLURDRRRUULDRRDDDLLLLUUURRURDLLDRLLD"
-  },
-  {
    "key": "e9cf78f4ec27",
    "width": 9,
    "height": 7,
@@ -218,6 +123,51 @@
    "solution": "LRDLDLLRURUULRDDLDLURRUULDRDLUU"
   },
   {
+   "key": "eedc3d10b0d4",
+   "width": 8,
+   "height": 7,
+   "map": [
+    "WT IS SI . . WA IS ST",
+    ". . . # H HE IS YO",
+    ". . # WI WT . # .",
+    ". . . FL FL F . ~",
+    "~ . IS IS ~ F F WI",
+    "# PU ~ . # # ~ #",
+    ". # . . . ~ . ."
+   ],
+   "legend": {
+    "WT": "noun.water",
+    "IS": "op.is",
+    "SI": "prop.sink",
+    "WA": "noun.wall",
+    "ST": "prop.stop",
+    "#": "obj.wall",
+    "H": "obj.hero",
+    "HE": "noun.hero",
+    "YO": "prop.you",
+    "WI": "prop.win",
+    "FL": "noun.flower",
+    "F": "obj.flower",
+    "~": "obj.water",
+    "PU": "prop.push"
+   },
+   "score": 68.24,
+   "ideas": [
+    "FLOWER IS PUSH (for a while)",
+    "WATER IS PUSH (for a while)",
+    "WATER IS FLOWER (for a while)",
+    "FLOWER IS WIN",
+    "bridge x2"
+   ],
+   "pushes": 25,
+   "moves": 89,
+   "switches": 19,
+   "bridges": 2,
+   "dead": 0.898,
+   "positions": 8703,
+   "solution": "DRDLLDLRURRRDULLLLRRRRDDDLLLUUDDRRRUULULLRRDLRRDDLLLUULLURDRRRUULDRRDDDLLLLUUURRURDLLDRLU"
+  },
+  {
    "key": "b4791d6e0a7f",
    "width": 8,
    "height": 7,
@@ -248,7 +198,7 @@
     "B": "obj.bug",
     "SI": "prop.sink"
    },
-   "score": 64.41,
+   "score": 64.51,
    "ideas": [
     "TREE IS PUSH (for a while)",
     "TREE IS TREE (for a while)",
@@ -256,13 +206,13 @@
     "WALL IS PUSH",
     "bridge x3"
    ],
-   "pushes": 16,
-   "moves": 63,
+   "pushes": 17,
+   "moves": 65,
    "switches": 14,
    "bridges": 3,
-   "dead": 0.982,
-   "positions": 21296,
-   "solution": "RDRLULLDDLUDDRRRLLUULDRDRRLUDRRUDLLLUUURRDRDRDLLLLULURRRRDRDDRD"
+   "dead": 0.978,
+   "positions": 21533,
+   "solution": "RDRLULLDDLUDDRRRLLUULDRDRRLUDRRUDLLLUUURRDRDRDDULLLLULURRRRDRDDRD"
   },
   {
    "key": "45dd545e100c",
@@ -668,101 +618,6 @@
    "solution": "LDRRRDRUDRULL"
   },
   {
-   "key": "28668aa63428",
-   "width": 9,
-   "height": 7,
-   "map": [
-    ". ~ . . . . WT IS SI",
-    ". . # ~ # . . FE .",
-    ". ~ . B BU ~ IS K .",
-    ". . ST . ~ ~ PU IS H",
-    "~ . . # WI K # WT .",
-    ". ~ . WA WA IS ST ~ .",
-    ". . . . ~ FE HE IS YO"
-   ],
-   "legend": {
-    "~": "obj.water",
-    "WT": "noun.water",
-    "IS": "op.is",
-    "SI": "prop.sink",
-    "#": "obj.wall",
-    "FE": "noun.fence",
-    "B": "obj.bug",
-    "BU": "noun.bug",
-    "K": "obj.fence",
-    "ST": "prop.stop",
-    "PU": "prop.push",
-    "H": "obj.hero",
-    "WI": "prop.win",
-    "WA": "noun.wall",
-    "HE": "noun.hero",
-    "YO": "prop.you"
-   },
-   "score": 51,
-   "ideas": [
-    "FENCE IS PUSH (for a while)",
-    "BUG IS PUSH (for a while)",
-    "FENCE IS WIN",
-    "bridge x2"
-   ],
-   "pushes": 54,
-   "moves": 160,
-   "switches": 33,
-   "bridges": 2,
-   "dead": 0.964,
-   "positions": 29154,
-   "solution": "UULRDLULRRDDLULLLRRRDLULLLDLDDRRUDLLUURURRRURRDLLLLLDLDLULUURDRLLDRURRRRLLLLDDRURURRRURDRDLULLLLDLLURRRRRURDRDLLULLLLLDDRULURRRRRURDRDLLULLLLLDDRULURRRLLDDDRRUR"
-  },
-  {
-   "key": "436a363f75b1",
-   "width": 9,
-   "height": 8,
-   "map": [
-    "WT IS SI . IS . . . .",
-    "WA IS ST RO L WA K ~ .",
-    ". # IS LE ~ . # . .",
-    "# . . ~ L ~ ~ ~ L",
-    ". L L . L ST H R ~",
-    "~ . ~ L ~ ~ ~ # .",
-    "L L PU L IS FE L # .",
-    "HE IS YO L . . IS . WI"
-   ],
-   "legend": {
-    "WT": "noun.water",
-    "IS": "op.is",
-    "SI": "prop.sink",
-    "WA": "noun.wall",
-    "ST": "prop.stop",
-    "RO": "noun.rock",
-    "L": "obj.leaf",
-    "K": "obj.fence",
-    "~": "obj.water",
-    "#": "obj.wall",
-    "LE": "noun.leaf",
-    "H": "obj.hero",
-    "R": "obj.rock",
-    "PU": "prop.push",
-    "FE": "noun.fence",
-    "HE": "noun.hero",
-    "YO": "prop.you",
-    "WI": "prop.win"
-   },
-   "score": 50.66,
-   "ideas": [
-    "LEAF IS PUSH",
-    "LEAF IS WALL",
-    "FENCE IS WIN",
-    "bridge x5"
-   ],
-   "pushes": 35,
-   "moves": 111,
-   "switches": 25,
-   "bridges": 5,
-   "dead": 0.974,
-   "positions": 16718,
-   "solution": "LLLLLRRDDDRRRULDLLUUULLDDRRDRRRULDLLUDRRULDLULRRLUDRDRRULDLUUUULLLDRURRDDUULLDRDRULURRUUDDLLDDDRRLUURRDDUULUUUR"
-  },
-  {
    "key": "547d7942de48",
    "width": 9,
    "height": 7,
@@ -941,51 +796,6 @@
    "solution": "DRDDLRUULDDRULRDRLLULDRRRRRULDLU"
   },
   {
-   "key": "1bef47e47963",
-   "width": 8,
-   "height": 7,
-   "map": [
-    "WT IS SI H # HE IS YO",
-    "BU IS F . . # . .",
-    ". . . WI IS . # .",
-    ". # . FL F PU # .",
-    ". # . F ~ # . .",
-    ". . # . . . . .",
-    "# IS . . BU WA IS ST"
-   ],
-   "legend": {
-    "WT": "noun.water",
-    "IS": "op.is",
-    "SI": "prop.sink",
-    "H": "obj.hero",
-    "#": "obj.wall",
-    "HE": "noun.hero",
-    "YO": "prop.you",
-    "BU": "noun.bug",
-    "F": "obj.flower",
-    "WI": "prop.win",
-    "FL": "noun.flower",
-    "PU": "prop.push",
-    "~": "obj.water",
-    "WA": "noun.wall",
-    "ST": "prop.stop"
-   },
-   "score": 47.3,
-   "ideas": [
-    "FLOWER IS PUSH (for a while)",
-    "BUG IS WIN",
-    "FLOWER IS BUG",
-    "bridge x1"
-   ],
-   "pushes": 6,
-   "moves": 14,
-   "switches": 6,
-   "bridges": 1,
-   "dead": 0.948,
-   "positions": 3262,
-   "solution": "DRDLRDULDLUDDR"
-  },
-  {
    "key": "dedb6d50dc5c",
    "width": 10,
    "height": 7,
@@ -1075,94 +885,6 @@
    "solution": "LDLDLLUUULLDRRDDLURUULLDRRDDRRRUUUURUULDDDDRDDLLLLUURLDDRRRURULUURUULDDDDRDDLLLLUURLDDRRRRULUUURUULDDDDDRDLUUUUU"
   },
   {
-   "key": "ee724685dd60",
-   "width": 8,
-   "height": 8,
-   "map": [
-    "R R H R LE IS WI .",
-    ". R RO ~ . WT IS SI",
-    "SI TR R . . ~ . .",
-    ". ~ . ~ . ~ . .",
-    "R ~ . . ~ . . L",
-    "~ . . ~ IS . . .",
-    "HE IS YO T PU . . .",
-    "T . ~ . . . . ."
-   ],
-   "legend": {
-    "R": "obj.rock",
-    "H": "obj.hero",
-    "LE": "noun.leaf",
-    "IS": "op.is",
-    "WI": "prop.win",
-    "RO": "noun.rock",
-    "~": "obj.water",
-    "WT": "noun.water",
-    "SI": "prop.sink",
-    "TR": "noun.tree",
-    "L": "obj.leaf",
-    "HE": "noun.hero",
-    "YO": "prop.you",
-    "T": "obj.tree",
-    "PU": "prop.push"
-   },
-   "score": 45.18,
-   "ideas": [
-    "ROCK IS PUSH (for a while)",
-    "TREE IS YOU",
-    "break HERO IS YOU",
-    "bridge x3"
-   ],
-   "pushes": 16,
-   "moves": 54,
-   "switches": 13,
-   "bridges": 3,
-   "dead": 0.924,
-   "positions": 5754,
-   "solution": "LLDDURURRRDDLLLULDRUURDLLDDURRRLUURRDDDULLULDLDDRRURRU"
-  },
-  {
-   "key": "1f4483f419b2",
-   "width": 10,
-   "height": 7,
-   "map": [
-    ". . . . . . . # . .",
-    ". . . . . . . # . .",
-    ". . . . . # . BU IS B",
-    ". . . . . . # LE H PU",
-    ". . . . # L . BU B .",
-    ". . . . . # . WA IS ST",
-    "LE IS WI . . # . HE IS YO"
-   ],
-   "legend": {
-    "#": "obj.wall",
-    "BU": "noun.bug",
-    "IS": "op.is",
-    "B": "obj.bug",
-    "LE": "noun.leaf",
-    "H": "obj.hero",
-    "PU": "prop.push",
-    "L": "obj.leaf",
-    "WA": "noun.wall",
-    "ST": "prop.stop",
-    "WI": "prop.win",
-    "HE": "noun.hero",
-    "YO": "prop.you"
-   },
-   "score": 44.69,
-   "ideas": [
-    "BUG IS PUSH (for a while)",
-    "LEAF IS WALL (for a while)",
-    "BUG IS LEAF"
-   ],
-   "pushes": 11,
-   "moves": 35,
-   "switches": 10,
-   "bridges": 0,
-   "dead": 0.961,
-   "positions": 701,
-   "solution": "DLRRUUULDLRRDDLLLRRRUULDRDLLRUULDRD"
-  },
-  {
    "key": "f1ee19d45277",
    "width": 10,
    "height": 7,
@@ -1206,6 +928,48 @@
    "solution": "ULLLULLLRRRDLULLDURRDLULDRURDDDDLRRRRU"
   },
   {
+   "key": "1f4483f419b2",
+   "width": 10,
+   "height": 7,
+   "map": [
+    ". . . . . . . # . .",
+    ". . . . . . . # . .",
+    ". . . . . # . BU IS B",
+    ". . . . . . # LE H PU",
+    ". . . . # L . BU B .",
+    ". . . . . # . WA IS ST",
+    "LE IS WI . . # . HE IS YO"
+   ],
+   "legend": {
+    "#": "obj.wall",
+    "BU": "noun.bug",
+    "IS": "op.is",
+    "B": "obj.bug",
+    "LE": "noun.leaf",
+    "H": "obj.hero",
+    "PU": "prop.push",
+    "L": "obj.leaf",
+    "WA": "noun.wall",
+    "ST": "prop.stop",
+    "WI": "prop.win",
+    "HE": "noun.hero",
+    "YO": "prop.you"
+   },
+   "score": 44.35,
+   "ideas": [
+    "BUG IS PUSH (for a while)",
+    "LEAF IS WALL (for a while)",
+    "BUG IS LEAF"
+   ],
+   "pushes": 11,
+   "moves": 35,
+   "switches": 10,
+   "bridges": 0,
+   "dead": 0.918,
+   "positions": 701,
+   "solution": "DLRRUUULDLRRDDLLLRRRUULDRDLLRUULDRD"
+  },
+  {
    "key": "21841ec378cc",
    "width": 8,
    "height": 8,
@@ -1237,7 +1001,7 @@
     "WA": "noun.wall",
     "ST": "prop.stop"
    },
-   "score": 44.28,
+   "score": 44.23,
    "ideas": [
     "BUG IS PUSH (for a while)",
     "BUG IS WIN",
@@ -1247,8 +1011,8 @@
    "moves": 48,
    "switches": 12,
    "bridges": 3,
-   "dead": 0.873,
-   "positions": 7355,
+   "dead": 0.876,
+   "positions": 7887,
    "solution": "UULLDURRDLDLUURLDDDDRULUURRDLLLLLUURRRRDRULLLLLL"
   },
   {

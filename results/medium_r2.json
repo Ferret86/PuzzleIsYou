@@ -221,40 +221,6 @@
   },
   {
    "width": 7,
-   "height": 5,
-   "map": [
-    "HE IS YO . . . .",
-    ". . # . RO . .",
-    ". . # H WI . R",
-    ". . # . IS PU .",
-    ". . . . WA IS ST"
-   ],
-   "legend": {
-    "HE": "noun.hero",
-    "IS": "op.is",
-    "YO": "prop.you",
-    "#": "obj.wall",
-    "RO": "noun.rock",
-    "H": "obj.hero",
-    "WI": "prop.win",
-    "R": "obj.rock",
-    "PU": "prop.push",
-    "WA": "noun.wall",
-    "ST": "prop.stop"
-   },
-   "key": "5ed4291f3e0e",
-   "recipe": "make_win",
-   "score": 25.46,
-   "pushes": 7,
-   "moves": 28,
-   "dead": 0.979,
-   "rules": 5,
-   "rule_changes": 2,
-   "states": 1453,
-   "solution": "RLUURRDLULDRDRLULDRRURDLLLUL"
-  },
-  {
-   "width": 7,
    "height": 7,
    "map": [
     ". . . . . . .",

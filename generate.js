@@ -143,20 +143,22 @@ function judge(b, o, cap) {
   const formed = new Set(), broken = new Set();
   for (const i of sol.path) { for (const id of R[i].list) if (!first.has(id)) formed.add(id); for (const id of first) if (!R[i].set.has(id)) broken.add(id); }
   const ideas = [];
-  let form = 0, temp = 0, brk = 0;
+  let form = 0, temp = 0, brk = 0, self = 0;
   // A IS WIN-like rules that appear together through AND are one idea, not several.
   const group = new Set();
   for (const id of formed) if (without(r => r.set.has(id))) {
     const sig = "+" + R.map(r => r.set.has(id) ? 1 : 0).join("");
     if (group.has(sig)) continue;
-    group.add(sig); form++;
-    const goes = !last.has(id); if (goes) temp++;
+    group.add(sig);
+    const goes = !last.has(id);
+    // X IS X is mostly an accident on the way, not an idea somebody has to find.
+    if (id >> 6 === (id & 63) >> 1) self++; else { form++; if (goes) temp++; }
     ideas.push(E.ruleText(id) + (goes ? " (for a while)" : ""));
   }
   for (const id of broken) if (without(r => !r.set.has(id))) {
     const sig = "-" + R.map(r => r.set.has(id) ? 1 : 0).join("");
     if (group.has(sig)) continue;
-    group.add(sig); brk++; ideas.push("break " + E.ruleText(id));
+    group.add(sig); if (id >> 6 === (id & 63) >> 1) self++; else brk++; ideas.push("break " + E.ruleText(id));
   }
   const bridge = sol.bridges > 0 && !L.winnable(g, null, true) ? 1 : 0;
   if (bridge) ideas.push("bridge x" + sol.bridges);
@@ -173,7 +175,8 @@ function judge(b, o, cap) {
   const count = form + brk + bridge;
   const score = 6 * Math.min(count, 8) + 4 * Math.min(temp, 3) + 2 * Math.min(brk, 2) + Math.min(sol.bridges, 3)
     + 7 * met + 3 * Math.min(sol.transforms, 2) + 0.4 * Math.min(sol.switches, 25) + 0.15 * Math.min(sol.pushes, 40)
-    - 0.8 * Math.max(0, o.minPushes - sol.pushes) + 8 * dead - 0.18 * tiles - 0.35 * Math.max(0, words - 9) - 0.02 * b.w * b.h
+    - 0.8 * Math.max(0, o.minPushes - sol.pushes) + 8 * dead - 1.5 * self - 0.12 * tiles - 0.45 * Math.max(0, words - 12) - 0.01 * b.w * b.h
+    - 60 * Math.max(0, dead - 0.95)                         // one wrong push and all is lost: no fun
     - 0.7 * Math.max(0, Math.log2(g.count / 3000));         // few positions, many ideas: an elegant puzzle
   return { score, count, met, ideas, pushes: sol.pushes, moves: sol.moves.length, switches: sol.switches, bridges: sol.bridges,
     dead, positions: g.count, solution: sol.moves, needsMet: met === o.need.length };
@@ -268,7 +271,7 @@ function work(o) {
     [top, best] = anneal(R, top, best, stop, 2.5, 0.2, o, count);
     [top, best] = slim(R, top, best, o);
     ends.push([+best.score.toFixed(1), best.count, best.met]);
-    if (best.count >= o.minIdeas && best.met >= Math.min(1, o.need.length)) found.push(toData(top, best));
+    if (best.count >= o.minIdeas && best.met >= Math.min(1, o.need.length)) { const d = toData(top, best); found.push(d); parentPort.postMessage({ find: d, tried: count.n, runs: ends.length }); }
   }
   return { tried: count.n, runs: ends.length, found, ends };
 }
@@ -280,9 +283,15 @@ function main() {
     maxPushes: +(a["max-pushes"] || 60), minIdeas: +(a["min-ideas"] || 3), minPushes: +(a["min-pushes"] || 0), need: a.need ? a.need.split(",") : [],
     size: (a.size || "7x6-10x8").split("-").map(s => s.split("x").map(Number)) };
   const name = a.out || "test", workers = +(a.workers || os.cpus().length);
+  const file = path.join(__dirname, "results", name + ".json"), finds = [];
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const save = levels => fs.writeFileSync(file, JSON.stringify({ options: o, partial: true, levels }, null, 1) + "\n");
   Promise.all(Array.from({ length: workers }, (_, index) => new Promise((ok, no) => {
-    const t = new Worker(__filename, { workerData: { ...o, index } });
-    t.on("message", ok); t.on("error", e => { console.log("worker", index, "failed:", e.stack); ok({ tried: 0, runs: 0, found: [] }); });
+    const t = new Worker(__filename, { workerData: { ...o, index }, resourceLimits: { maxOldGenerationSizeMb: Math.floor(os.totalmem() / 1048576 * 0.7 / workers) } });
+    // Finds arrive one by one, so a worker that dies (out of memory) loses nothing already found.
+    const got = { tried: 0, runs: 0, found: [] };
+    t.on("message", m => { if (m.find) { got.found.push(m.find); got.tried = m.tried; got.runs = m.runs; finds.push(m.find); save(finds); } else ok(m); });
+    t.on("error", e => { console.log("worker", index, "failed:", e.message); ok(got); });
   }))).then(parts => {
     const all = new Map();
     for (const p of parts) for (const d of p.found) all.set(d.key, d);
@@ -293,12 +302,14 @@ function main() {
       if (seen[sig] <= 2 && levels.length < o.keep) levels.push(d);
     }
     const tried = parts.reduce((s, p) => s + p.tried, 0), runs = parts.reduce((s, p) => s + p.runs, 0);
-    fs.mkdirSync(path.join(__dirname, "results"), { recursive: true });
-    fs.writeFileSync(path.join(__dirname, "results", name + ".json"), JSON.stringify({ tried, runs, options: o, levels }, null, 1) + "\n");
+    fs.writeFileSync(file, JSON.stringify({ tried, runs, options: o, levels }, null, 1) + "\n");
     console.log("runs [score, ideas, wanted ingredients]:", JSON.stringify(parts.flatMap(p => p.ends || []).sort((x, y) => y[0] - x[0])));
     console.log(`${tried} boards in ${runs} runs, kept ${levels.length} -> results/${name}.json`);
     for (const d of levels.slice(0, 8)) console.log(`\n${d.key}  score ${d.score}  pushes ${d.pushes}  dead ${Math.round(d.dead * 100)}%  positions ${d.positions}\n  ${d.ideas.join("; ")}\n  ${d.map.map(r => r.split(" ").map(t => t.padStart(2)).join(" ")).join("\n  ")}`);
   });
 }
 
-if (isMainThread) main(); else parentPort.postMessage(work(workerData));
+if (!isMainThread && workerData && workerData.run) parentPort.postMessage(work(workerData));   // not when another script's worker loads this file
+else if (require.main === module) main();
+
+module.exports = { judge, toData };

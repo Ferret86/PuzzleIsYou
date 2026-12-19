@@ -35,6 +35,8 @@ Pluspunkte gibt es außerdem für Sackgassen und für Abwechslung beim Schieben,
 |---|---|
 | `engine.js` | Regeln und Löser (zählt Schübe wie ein Sokoban-Löser) |
 | `generate.js` | Suche, Bewertung und Aufräumen |
+| `decoys.js` | Legt falsche Fährten in fertige Rätsel, ohne eine Abkürzung zu öffnen |
+| `recheck.js` | Bewertet gespeicherte Rätsel neu, nachdem sich Regeln oder Bewertung geändert haben |
 | `jobs.json` | Aufträge für GitHub Actions |
 | `results/` | Ergebnisse, eine JSON-Datei je Auftrag und Lauf |
 

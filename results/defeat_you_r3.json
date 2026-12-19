@@ -430,49 +430,6 @@
    "solution": "URRLLDDRDULUURRDRDLRDLUUULLDDRRDRUU"
   },
   {
-   "key": "dc49f1c99fe5",
-   "width": 8,
-   "height": 7,
-   "map": [
-    "WA IS ST # . H . .",
-    ". # . . # PU . .",
-    "# F . . # WA . .",
-    ". . F WI . FL # .",
-    ". . # . FL . . #",
-    "HE IS YO PU . F IS DF",
-    ". . TR F . . DF #"
-   ],
-   "legend": {
-    "WA": "noun.wall",
-    "IS": "op.is",
-    "ST": "prop.stop",
-    "#": "obj.wall",
-    "H": "obj.hero",
-    "PU": "prop.push",
-    "F": "obj.flower",
-    "WI": "prop.win",
-    "FL": "noun.flower",
-    "HE": "noun.hero",
-    "YO": "prop.you",
-    "DF": "prop.defeat",
-    "TR": "noun.tree"
-   },
-   "score": 49.84,
-   "ideas": [
-    "FLOWER IS DEFEAT (for a while)",
-    "WALL IS DEFEAT (for a while)",
-    "FLOWER IS PUSH (for a while)",
-    "FLOWER IS WIN"
-   ],
-   "pushes": 20,
-   "moves": 55,
-   "switches": 14,
-   "bridges": 0,
-   "dead": 0.925,
-   "positions": 3619,
-   "solution": "DDDLLDDRULUULLDRURDDRRULLLRRDDDLLRRUULDUULULDRURDRDDDLL"
-  },
-  {
    "key": "0e3eb482b351",
    "width": 8,
    "height": 7,

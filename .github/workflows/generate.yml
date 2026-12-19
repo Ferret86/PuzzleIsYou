@@ -46,6 +46,7 @@ jobs:
           OUT="${{ matrix.job.out }}_r${{ github.run_number }}"
           node generate.js --minutes ${{ needs.plan.outputs.minutes }} --seed $SEED --out $OUT ${{ matrix.job.args }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ matrix.job.out }}
           path: results/*_r${{ github.run_number }}.json

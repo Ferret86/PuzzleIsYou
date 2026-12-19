@@ -40,6 +40,7 @@ class Level {
     this.n = type.length;
     this.start = new Uint8Array(this.n * 2);       // positions, then types
     for (let i = 0; i < this.n; i++) { this.start[i] = pos[i]; this.start[this.n + i] = type[i]; }
+    this.chain = new Int32Array(this.n); this.inChain = new Uint8Array(this.n);
     this.words = new Int16Array(w * h).fill(-1);
     this.ruleCache = new Map();
     this.ruleList = [];
@@ -136,12 +137,21 @@ class Level {
     return true;
   }
 
-  doMove(s, p, i, d, depth) {
-    if (depth > 64) return;
-    const { n, w } = this, t = s[i] + DX[d] + DY[d] * w;
-    for (let j = 0; j < n; j++) if (s[j] === t && j !== i && s[n + j] !== GONE && p[s[n + j]] & PUSH) this.doMove(s, p, j, d, depth + 1);
-    if (s[n + i] >= WORD0) this.movedText = true;
-    s[i] = t;
+  // Everything pushed along moves exactly one cell. The chain is collected first: several
+  // things on one cell must not push each other a second time.
+  doMove(s, p, i, d) {
+    const { n, w, chain, inChain } = this, by = DX[d] + DY[d] * w;
+    let k = 1;
+    chain[0] = i; inChain[i] = 1;
+    for (let a = 0; a < k; a++) {
+      const t = s[chain[a]] + by;
+      for (let j = 0; j < n; j++) if (s[j] === t && !inChain[j] && s[n + j] !== GONE && p[s[n + j]] & PUSH) { inChain[j] = 1; chain[k++] = j; }
+    }
+    for (let a = 0; a < k; a++) {
+      const j = chain[a];
+      inChain[j] = 0; s[j] += by;
+      if (s[n + j] >= WORD0) this.movedText = true;
+    }
   }
 
   step(s, d, r0) {
@@ -149,7 +159,7 @@ class Level {
     this.movedText = this.bridged = this.transformed = false;
     let movers = [];
     for (let i = 0; i < n; i++) if (s[n + i] !== GONE && p[s[n + i]] & YOU) movers.push(i);
-    for (const i of movers) if (this.canMove(s, p, i, d, 0)) this.doMove(s, p, i, d, 0);
+    for (const i of movers) if (this.canMove(s, p, i, d, 0)) this.doMove(s, p, i, d);
     const q = this.movedText ? this.rules(s) : r;
     if (q.turns) this.transform(s, q);
     if (q.all & (SINK | DEFEAT)) this.destroy(s, q);
